@@ -1,0 +1,678 @@
+{
+ "meta": {
+  "domain": "bouturix.com",
+  "url": "https://bouturix.com/",
+  "audit_date": "2026-12-23",
+  "pages_crawled": 199,
+  "html_pages": 199,
+  "sitemap_urls": 67,
+  "data_sources": [
+   "curl crawl",
+   "page_checks",
+   "Playwright lab test",
+   "WebSearch"
+  ],
+  "unavailable": [
+   "GSC",
+   "GA4",
+   "CrUX",
+   "PageSpeed Insights",
+   "DataForSEO",
+   "Backlinks"
+  ]
+ },
+ "summary": {
+  "health_score": 63.9,
+  "business_type": "Publisher (fashion blog with style tools and affiliate links)",
+  "top_findings": [
+   "Live duplicate of the whole site on the Hostinger preview domain",
+   "No new article in over a year",
+   "No identifiable author or editor",
+   "No privacy policy",
+   "Homepage title is \"Homepage - Bouturix Fashion\"",
+   "Author markup points to the preview domain",
+   "llms.txt sends AI agents to the preview domain"
+  ],
+  "quick_wins": [
+   "Redirect the preview domain",
+   "Fix llms.txt and the author profile",
+   "Rewrite the homepage title",
+   "Delete spam comments",
+   "Noindex all tags",
+   "Publish a privacy policy"
+  ]
+ },
+ "categories": [
+  {
+   "name": "Technical SEO",
+   "score": 65,
+   "weight": 22,
+   "what_works": [
+    "199 internal URLs crawled, all returned 200",
+    "www redirects to non-www in one 301; unknown URLs return a real 404",
+    "Self-referencing canonicals on every indexable page",
+    "Sitemap index is valid and matches the indexable pages",
+    "129 of 154 tag archives are already noindexed"
+   ],
+   "findings": [
+    {
+     "title": "Live duplicate of the whole site on the Hostinger preview domain",
+     "severity": "High",
+     "description": "https://coral-vulture-593670.hostingersite.com/ returns 200 for the homepage, posts and categories, with \"index, follow\" and canonicals pointing to itself, plus its own sitemap. Its robots.txt blocks Googlebot only; Bing and AI crawlers are allowed. Post IDs and modified dates match, so it looks like the same WordPress install answering on two hostnames.",
+     "recommendation": "301-redirect the preview hostname to bouturix.com (fixes/01-htaccess-redirect.txt). Back up .htaccess first.",
+     "effort": "Low",
+     "surface": "Hosting/DNS",
+     "verify_check": "curl -I https://coral-vulture-593670.hostingersite.com/ returns 301 to bouturix.com"
+    },
+    {
+     "title": "Homepage and About page preload an image from the preview domain",
+     "severity": "Medium",
+     "description": "A WP Rocket preload tag requests an old logo JPEG from the preview host on each homepage load. The image is not the page's LCP image, so the preload wastes a high-priority request.",
+     "recommendation": "WP Rocket > clear cache and clear Priority Elements, then search-and-replace the preview hostname in the database.",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "View source of / and /about-the-blog/ contains no \"hostingersite\""
+    },
+    {
+     "title": "2021 blog URL still in search results returns 404",
+     "severity": "Medium",
+     "description": "/summer-casual-outfit-ideas-for-men/ still surfaced in search but ends in a 404 after the www redirect. More old URLs may exist; Search Console will show them.",
+     "recommendation": "301 it to /10-best-casual-outfit-ideas-for-men-to-look-effortlessly-stylish/ and check Search Console > Pages > Not found for others with links or impressions.",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "Old URL returns 301 then 200"
+    },
+    {
+     "title": "Author URL and public comments expose a Gmail address",
+     "severity": "Medium",
+     "description": "The author archive slug is built from an email address, and 18 public comment replies display the address itself as the commenter name.",
+     "recommendation": "Change the author slug to bouturix-editors with a 301 from the old one, and edit the name on those comments.",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "Searching the address on the site returns nothing"
+    },
+    {
+     "title": "HSTS and common security headers are missing",
+     "severity": "Low",
+     "description": "Only \"upgrade-insecure-requests\" is sent. No Strict-Transport-Security, X-Content-Type-Options or Referrer-Policy.",
+     "recommendation": "Add them in .htaccess or hPanel. This is hygiene, not a ranking lever.",
+     "effort": "Low",
+     "surface": "Hosting/DNS",
+     "verify_check": "curl -I shows the headers"
+    }
+   ]
+  },
+  {
+   "name": "Content Quality",
+   "score": 48,
+   "weight": 23,
+   "what_works": [
+    "19 substantial guides (about 1,450 to 3,400 words)",
+    "Body copy names real brands and links out to them",
+    "Affiliate disclosure box on the three commercial articles checked by text match",
+    "Three original style tools with useful supporting text"
+   ],
+   "findings": [
+    {
+     "title": "No new article in over a year",
+     "severity": "High",
+     "description": "The newest article is dated 13 December 2025; the audit date is 23 December 2026. 11 of 19 posts carry \"2025\" in the title. For a site positioned as \"The Latest Fashion Journal\", most of the library now reads as out of date.",
+     "recommendation": "Rewrite the posts with lasting demand as evergreen or current-season guides on the same URLs. Do not just change the date.",
+     "effort": "High",
+     "surface": "Codebase/CMS",
+     "verify_check": "Impressions in Search Console rise on refreshed URLs within 4 to 8 weeks; if not, the topic, not the freshness, is the problem"
+    },
+    {
+     "title": "No identifiable author or editor",
+     "severity": "High",
+     "description": "Every post is by \"Bouturix Editors\"; the structured data says only \"Author\". The author page has no bio, and About names nobody. It promises \"honest reviews\" without saying how products are assessed.",
+     "recommendation": "Name the real people behind the site, with bios, photos and relevant experience, and link bylines to them. Never invent an expert.",
+     "effort": "Medium",
+     "surface": "Codebase/CMS",
+     "verify_check": "Every post byline resolves to a person page with a bio"
+    },
+    {
+     "title": "No privacy policy",
+     "severity": "High",
+     "description": "No privacy page is linked anywhere and /privacy-policy/ is a 404, although the contact form, comments and newsletter collect personal data and the site targets UK and EU readers.",
+     "recommendation": "Publish a privacy policy and link it in the footer and forms. Take legal advice on wording.",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "Footer links to a 200 privacy page"
+    },
+    {
+     "title": "Approved spam comments on 11 of 19 posts",
+     "severity": "Medium",
+     "description": "31 third-party comments are published; the ones sampled are templated praise posted under gambling, sports-streaming and SEO-tool names. tlovertonet.com alone is linked 17 times. Links are nofollow/ugc, which limits the link risk, but they damage trust, and most have a friendly reply from the site.",
+     "recommendation": "Delete them along with the replies, enable Akismet or similar, hold all comments with links, and close comments on old posts.",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "No comment links to tlovertonet.com, gambling or streaming sites"
+    },
+    {
+     "title": "Generic article pattern with little first-hand evidence",
+     "severity": "Medium",
+     "description": "Posts share a formula (\"15 trends + 10 pro tips\"). The sampled trend posts make broad claims without a linked source: the burgundy post quotes \"experts\" on the Princess of Wales with no citation. At least one image filename shows AI generation (Flux_Dev_Only_...).",
+     "recommendation": "Add cited sources, real outfit photos, price points and tested opinions. Label AI-generated imagery.",
+     "effort": "High",
+     "surface": "Codebase/CMS",
+     "verify_check": "Each refreshed post has at least 3 linked sources and one original element"
+    },
+    {
+     "title": "Verify the \"20 trends for 2025\" post",
+     "severity": "Low",
+     "description": "It includes an off-topic body link (verdiuvo.com \"green living tips\") that reads like a placed link.",
+     "recommendation": "Remove it, or mark it sponsored if it was paid for.",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "Link is gone or has rel=\"sponsored\""
+    }
+   ]
+  },
+  {
+   "name": "On-Page SEO",
+   "score": 66,
+   "weight": 20,
+   "what_works": [
+    "Unique titles and one clear topic per URL",
+    "Every post and tool has a meta description",
+    "Related-post links on every article; no orphaned posts"
+   ],
+   "findings": [
+    {
+     "title": "Homepage title is \"Homepage - Bouturix Fashion\"",
+     "severity": "High",
+     "description": "The most important title on the site contains no topic; the og:title is just \"Homepage\".",
+     "recommendation": "Set the title in Yoast (fixes/03-titles-and-descriptions.csv).",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "Title updated in source, then in search results"
+    },
+    {
+     "title": "44 of 70 indexable pages have no meta description",
+     "severity": "Medium",
+     "description": "All categories and indexed tags, plus Contact, Terms and the author pages. Category pages also have no intro copy (about 50 words of text each) and titles such as \"Trends Archives\".",
+     "recommendation": "Write 80 to 150 words of intro and a description for each category; drop \"Archives\" from the Yoast title template.",
+     "effort": "Medium",
+     "surface": "Codebase/CMS",
+     "verify_check": "Re-crawl shows no category without a description"
+    },
+    {
+     "title": "25 thin tag archives are indexable and in the sitemap",
+     "severity": "Medium",
+     "description": "They list 1 to 6 posts each and overlap heavily: y2k-fashion, y2k-fashion-2025, y2k-aesthetic, y2k-revival, y2kstyle.",
+     "recommendation": "Set all tags to noindex in Yoast, which also removes them from the sitemap. Cut the 154 tags to about 15.",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "post_tag-sitemap.xml no longer in the sitemap index"
+    },
+    {
+     "title": "All 19 article titles exceed 60 characters",
+     "severity": "Low",
+     "description": "The \" - Bouturix Fashion\" suffix adds 19 characters. Likely truncation only; not a ranking problem.",
+     "recommendation": "Drop the suffix from the post title template.",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "Titles at or under 60 characters"
+    },
+    {
+     "title": "Three posts have two H1 headings",
+     "severity": "Low",
+     "description": "2025-y2k-essentials-butterfly-tops-denim, mini-skirts-y2k-style-2025-hottest-pairings and 10-best-casual-outfit-ideas-for-men...",
+     "recommendation": "Change the H1 in the post body to H2 or delete it.",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "One H1 per page"
+    },
+    {
+     "title": "Affiliate link without rel=\"sponsored\"",
+     "severity": "Medium",
+     "description": "The Sandro link in the leather jacket guide goes through Rakuten (utm_medium=affiliate) with only rel=\"noopener\". No link on any post uses rel=\"sponsored\".",
+     "recommendation": "Add rel=\"sponsored\" to every affiliate link.",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "Link markup includes sponsored"
+    }
+   ]
+  },
+  {
+   "name": "Schema / Structured Data",
+   "score": 74,
+   "weight": 10,
+   "what_works": [
+    "Valid JSON-LD on all 199 pages: Article, BreadcrumbList, Organization, WebSite",
+    "WebApplication markup on the three tools",
+    "Organization links to Instagram and Pinterest"
+   ],
+   "findings": [
+    {
+     "title": "Author markup points to the preview domain",
+     "severity": "High",
+     "description": "21 pages publish a Person named \"Author\" whose sameAs is https://coral-vulture-593670.hostingersite.com.",
+     "recommendation": "WordPress > Users > Profile: set the display name to the real author, and the Website field to a real profile or bouturix.com.",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "Rich Results Test shows the right author name and no hostingersite URL"
+    },
+    {
+     "title": "Article breadcrumbs skip the category",
+     "severity": "Low",
+     "description": "Post breadcrumbs go Home > Post, with no category level.",
+     "recommendation": "Choose the category taxonomy for post breadcrumbs in Yoast.",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "BreadcrumbList has three levels on posts"
+    },
+    {
+     "title": "FAQPage markup on the tools gives no Google rich result",
+     "severity": "Info",
+     "description": "Google retired FAQ rich results on 7 May 2026. The markup is harmless.",
+     "recommendation": "Leave it.",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "None needed"
+    }
+   ]
+  },
+  {
+   "name": "Performance (CWV)",
+   "score": 82,
+   "weight": 10,
+   "what_works": [
+    "Lab mobile LCP 2.3 s on the homepage",
+    "No layout shift (CLS 0) on any page tested",
+    "Server response 0.1 to 0.6 s in the browser runs",
+    "Every upload checked (334) is served as WebP"
+   ],
+   "findings": [
+    {
+     "title": "Article LCP is slightly over target on mobile",
+     "severity": "Medium",
+     "description": "Simulated slow 4G with 4x CPU slowdown: burgundy article LCP 2.8 s and 3.2 s in two runs (target 2.5 s). The cause is a 176 KB hero image. Lab data with fonts, Gravatar and the newsletter script blocked, so real figures may be higher. INP was not measured.",
+     "recommendation": "Serve a hero near 700 px wide to phones and compress it to under 80 KB.",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "PageSpeed Insights mobile LCP under 2.5 s"
+    },
+    {
+     "title": "HTML does not appear to be edge-cached",
+     "severity": "Low",
+     "description": "The CDN returned x-hcdn-cache-status: DYNAMIC on the pages checked, and server response varied from 0.1 to 1.5 s across the crawl.",
+     "recommendation": "Confirm WP Rocket page caching works and enable Hostinger CDN page caching if available.",
+     "effort": "Low",
+     "surface": "Hosting/DNS",
+     "verify_check": "Repeat requests are consistently under 0.3 s"
+    }
+   ]
+  },
+  {
+   "name": "AI Search Readiness",
+   "score": 58,
+   "weight": 10,
+   "what_works": [
+    "robots.txt allows search and AI answers and declines AI training (Content-Signal)",
+    "llms.txt present and pages available as Markdown",
+    "Clear question-and-answer sections on posts and tools"
+   ],
+   "findings": [
+    {
+     "title": "llms.txt sends AI agents to the preview domain",
+     "severity": "High",
+     "description": "All page links in llms.txt (32 lines) use coral-vulture-593670.hostingersite.com instead of bouturix.com. Google Search ignores llms.txt, but any agent that reads it is sent to the duplicate.",
+     "recommendation": "Regenerate it, or upload the corrected file (fixes/02-llms.txt).",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "curl https://bouturix.com/llms.txt contains no \"hostingersite\""
+    },
+    {
+     "title": "Markdown version of the tools is nearly empty",
+     "severity": "Low",
+     "description": "The size converter page has about 1,400 words and full charts in HTML, but its Markdown version is 430 bytes and leaves the charts out.",
+     "recommendation": "Include the charts in the Markdown output.",
+     "effort": "Medium",
+     "surface": "Codebase/CMS",
+     "verify_check": "Markdown response includes the size tables"
+    },
+    {
+     "title": "Weak brand footprint",
+     "severity": "Medium",
+     "description": "A general web search for \"Bouturix\" found no page about the brand; only a search restricted to the domain returned results.",
+     "recommendation": "Build mentions: complete the Pinterest and Instagram profiles, and pitch the size converter to resource pages.",
+     "effort": "High",
+     "surface": "Off-Site Accounts",
+     "verify_check": "Brand search returns bouturix.com first"
+    }
+   ]
+  },
+  {
+   "name": "Images",
+   "score": 80,
+   "weight": 5,
+   "what_works": [
+    "Descriptive alt text on content images",
+    "Width and height set; below-the-fold images lazy-loaded",
+    "334 of 334 uploads load successfully"
+   ],
+   "findings": [
+    {
+     "title": "49 indexable pages have no og:image",
+     "severity": "Medium",
+     "description": "This includes the homepage, categories and tags, so shared links show no preview. It matters more on a Pinterest-led topic.",
+     "recommendation": "Set a default 1200 x 630 social image in Yoast.",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "og:image present in homepage source"
+    },
+    {
+     "title": "21 images exceed 200 KB",
+     "severity": "Low",
+     "description": "The largest is 375 KB; none exceeds 1 MB.",
+     "recommendation": "Recompress at a lower quality setting.",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "No upload over 200 KB"
+    },
+    {
+     "title": "Some alt text is stuffed or copied from the filename",
+     "severity": "Low",
+     "description": "For example \"y2k-mens-fashion-2025-retro-sportswear-bold-outfits\".",
+     "recommendation": "Describe the image in one plain sentence.",
+     "effort": "Low",
+     "surface": "Codebase/CMS",
+     "verify_check": "Spot check"
+    }
+   ]
+  }
+ ],
+ "keyword_opportunities": {
+  "data_source": "WebSearch",
+  "note": "Search volume is unmeasured without a paid tool or Search Console.",
+  "items": [
+   {
+    "keyword": "colour season quiz free",
+    "cluster": "Style tools",
+    "intent": "Transactional",
+    "est_difficulty": "Medium (SERP-inferred)",
+    "opportunity": "High",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Not in top results (WebSearch)",
+    "serp_features": [],
+    "recommended_action": "Optimise existing tool; results are mostly small tool sites",
+    "target_url": "https://bouturix.com/calculators/colour-season-quiz/"
+   },
+   {
+    "keyword": "men's dungarees style guide",
+    "cluster": "Menswear",
+    "intent": "Informational",
+    "est_difficulty": "Medium (SERP-inferred)",
+    "opportunity": "High",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Not in top results (WebSearch)",
+    "serp_features": [],
+    "recommended_action": "Refresh for 2026/27 with real outfits",
+    "target_url": "https://bouturix.com/mens-dungarees-style-guide-what-to-wear-and-what-to-avoid/"
+   },
+   {
+    "keyword": "blokecore outfits style guide",
+    "cluster": "Menswear",
+    "intent": "Informational",
+    "est_difficulty": "High (SERP-inferred)",
+    "opportunity": "Medium",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Not in top results (WebSearch)",
+    "serp_features": [],
+    "recommended_action": "Drop 2025 from the title, add original looks",
+    "target_url": "https://bouturix.com/blokecore-style-guide-2025-y2k-football-fashion/"
+   },
+   {
+    "keyword": "burgundy trend 2026 how to wear",
+    "cluster": "Seasonal trends",
+    "intent": "Informational",
+    "est_difficulty": "High (SERP-inferred)",
+    "opportunity": "Low",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Not in top results (WebSearch)",
+    "serp_features": [],
+    "recommended_action": "Reposition as evergreen \"what colours go with burgundy\"",
+    "target_url": "https://bouturix.com/burgundy-red-trend-2026-luxe-fashion/"
+   },
+   {
+    "keyword": "international clothing size converter",
+    "cluster": "Style tools",
+    "intent": "Transactional",
+    "est_difficulty": "Not assessed (SERP-inferred)",
+    "opportunity": "High",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Not checked",
+    "serp_features": [],
+    "recommended_action": "Optimise existing tool",
+    "target_url": "https://bouturix.com/calculators/size-converter/"
+   },
+   {
+    "keyword": "italian to uk shoe size",
+    "cluster": "Style tools",
+    "intent": "Transactional",
+    "est_difficulty": "Not assessed (SERP-inferred)",
+    "opportunity": "High",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Not checked",
+    "serp_features": [],
+    "recommended_action": "Add a dedicated section or page",
+    "target_url": "https://bouturix.com/calculators/size-converter/"
+   },
+   {
+    "keyword": "body shape calculator",
+    "cluster": "Style tools",
+    "intent": "Transactional",
+    "est_difficulty": "Not assessed (SERP-inferred)",
+    "opportunity": "Medium",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Not checked",
+    "serp_features": [],
+    "recommended_action": "Link to it from outfit guides",
+    "target_url": "https://bouturix.com/calculators/body-shape-calculator/"
+   },
+   {
+    "keyword": "worn in leather jacket outfit",
+    "cluster": "Menswear",
+    "intent": "Informational",
+    "est_difficulty": "Not assessed (SERP-inferred)",
+    "opportunity": "Medium",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Not checked",
+    "serp_features": [],
+    "recommended_action": "Refresh existing post",
+    "target_url": "https://bouturix.com/how-to-style-a-worn-in-leather-jacket-your-ultimate-guide/"
+   },
+   {
+    "keyword": "long quilted puffer coat women",
+    "cluster": "Shopping",
+    "intent": "Commercial",
+    "est_difficulty": "Not assessed (SERP-inferred)",
+    "opportunity": "Medium",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Not checked",
+    "serp_features": [],
+    "recommended_action": "Refresh with current products and prices",
+    "target_url": "https://bouturix.com/best-long-quilted-puffer-coats-every-woman-needs-this-winter/"
+   },
+   {
+    "keyword": "plus size denim outfits",
+    "cluster": "Womenswear",
+    "intent": "Informational",
+    "est_difficulty": "Not assessed (SERP-inferred)",
+    "opportunity": "Medium",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Not checked",
+    "serp_features": [],
+    "recommended_action": "Refresh; link from body shape calculator",
+    "target_url": "https://bouturix.com/trendy-plus-size-denim-outfits-for-curvy-women/"
+   },
+   {
+    "keyword": "low rise jeans outfits",
+    "cluster": "Y2K",
+    "intent": "Informational",
+    "est_difficulty": "Not assessed (SERP-inferred)",
+    "opportunity": "Medium",
+    "search_volume": null,
+    "difficulty_score": null,
+    "current_position": null,
+    "current_ranking": "Not checked",
+    "serp_features": [],
+    "recommended_action": "Make this the Y2K hub page",
+    "target_url": "https://bouturix.com/low-rise-jeans-outfits-2025-y2k-revival-guide/"
+   }
+  ]
+ },
+ "paa_and_questions": {
+  "data_source": "Question-mining fallback (live Google PAA box hidden in WebSearch)",
+  "items": [
+   {
+    "question": "What colours go with burgundy?",
+    "source_type": "inferred_question",
+    "intent": "Informational",
+    "funnel_stage": "TOFU",
+    "answered_on_site": true,
+    "target_url": "https://bouturix.com/burgundy-red-trend-2026-luxe-fashion/",
+    "serp_format": "Direct answer block"
+   },
+   {
+    "question": "Is a UK size the same as a US size?",
+    "source_type": "inferred_question",
+    "intent": "Informational",
+    "funnel_stage": "TOFU",
+    "answered_on_site": true,
+    "target_url": "https://bouturix.com/calculators/size-converter/",
+    "serp_format": "Direct answer block"
+   },
+   {
+    "question": "How accurate is an online colour season quiz?",
+    "source_type": "inferred_question",
+    "intent": "Informational",
+    "funnel_stage": "TOFU",
+    "answered_on_site": false,
+    "target_url": "https://bouturix.com/calculators/colour-season-quiz/",
+    "serp_format": "Direct answer block"
+   }
+  ]
+ },
+ "limitations": [
+  "The bundled crawler could not run here (no local DNS), so an equivalent polite crawl was done through the network proxy. All URLs found were fetched.",
+  "No Search Console, GA4, PageSpeed or CrUX access: no traffic, ranking, indexing or real-user speed data.",
+  "Backlinks not assessed: Common Crawl was unreachable and no Bing key is set.",
+  "Lab speed test only, with fonts, Gravatar and the newsletter script blocked. INP not measured.",
+  "Category scores are the auditor's judgement from the evidence, not a Google metric.",
+  "Keyword checks cover four queries in one search tool; other rows are unverified ideas. The HTTP-to-HTTPS redirect could not be tested."
+ ],
+ "recheck": {
+  "target_date": "2027-01-22",
+  "checks": [
+   "Re-crawl and confirm no \"hostingersite\" string",
+   "Search Console: impressions on refreshed posts",
+   "PageSpeed Insights on the homepage and one article"
+  ]
+ },
+ "fix_kit": {
+  "fixes_dir": "fixes/",
+  "unconfirmed_facts": [
+   "TO CONFIRM: real author names and credentials",
+   "TO CONFIRM: the Hostinger preview domain is not used for anything else"
+  ],
+  "files": [
+   {
+    "filename": "01-htaccess-redirect.txt",
+    "type": "txt",
+    "title": "Redirect preview domain",
+    "target": ".htaccess",
+    "impact": "High",
+    "effort": "Low",
+    "ready_to_paste": false
+   },
+   {
+    "filename": "02-llms.txt",
+    "type": "txt",
+    "title": "Corrected llms.txt",
+    "target": "Site root",
+    "impact": "High",
+    "effort": "Low",
+    "ready_to_paste": false
+   },
+   {
+    "filename": "03-titles-and-descriptions.csv",
+    "type": "csv",
+    "title": "Titles and descriptions",
+    "target": "Yoast SEO",
+    "impact": "High",
+    "effort": "Low",
+    "ready_to_paste": false
+   }
+  ]
+ },
+ "action_plan": {
+  "phases": [
+   {
+    "name": "Phase 1: Critical Fixes",
+    "timeframe": "Week 1",
+    "items": [
+     "Redirect the preview domain to bouturix.com",
+     "Regenerate llms.txt, clear WP Rocket, fix the author profile",
+     "Homepage title and default social image",
+     "Delete spam comments and tighten moderation",
+     "Publish a privacy policy"
+    ]
+   },
+   {
+    "name": "Phase 2: High-Impact Improvements",
+    "timeframe": "Weeks 2-3",
+    "items": [
+     "Noindex tags; write category intros and descriptions",
+     "Real author bios",
+     "Redirect old 404s found in Search Console",
+     "Add rel=\"sponsored\""
+    ]
+   },
+   {
+    "name": "Phase 3: Content & Authority",
+    "timeframe": "Month 2",
+    "items": [
+     "Refresh 5 to 8 posts with lasting demand",
+     "Expand the size converter",
+     "Merge overlapping Y2K posts around one hub"
+    ]
+   },
+   {
+    "name": "Phase 4: Monitoring & Iteration",
+    "timeframe": "Ongoing",
+    "items": [
+     "Publish on a steady schedule",
+     "Monthly Search Console review"
+    ]
+   }
+  ]
+ },
+ "artifacts": {
+  "findings_dir": "findings/",
+  "screenshots_dir": "screenshots/",
+  "fixes_dir": "fixes/"
+ }
+}

@@ -1,0 +1,7 @@
+# Place at the very top of .htaccess, above the WP Rocket and WordPress blocks.
+# Back up the file first. Confirm the preview domain is not needed for anything else.
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^coral-vulture-593670\.hostingersite\.com$ [NC]
+RewriteRule ^(.*)$ https://bouturix.com/$1 [R=301,L]
+</IfModule>
