@@ -1,0 +1,9 @@
+/* Block editor: approximate the front-end article typography. */
+body { font-family: "Manrope", Arial, sans-serif; font-size: 18px; line-height: 1.78; color: #292629; background: #F8F5F0; }
+h1, h2, h3, h4, .editor-post-title__input { font-family: "Playfair Display", Georgia, serif; font-weight: 500; color: #291923; line-height: 1.15; }
+.wp-block { max-width: 42rem; }
+.wp-block[data-align="wide"] { max-width: 58rem; }
+.wp-block[data-align="full"] { max-width: none; }
+blockquote, .wp-block-quote { border-left: 2px solid #C58F99; padding-left: 1.4em; font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 1.45em; line-height: 1.38; color: #291923; }
+.wp-block-pullquote { border-block: 1px solid #C6A779; text-align: center; }
+a { color: #291923; text-decoration-color: #C58F99; }
